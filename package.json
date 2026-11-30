@@ -1,0 +1,44 @@
+{
+  "name": "orca",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run credits && vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "node scripts/build-transit-data.mjs",
+    "credits": "node scripts/build-credits.mjs",
+    "sample": "node scripts/build-sample-data.mjs",
+    "video": "npm run build && node scripts/video/record.mjs && node scripts/video/edit.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@tabler/icons-vue": "^3.53.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vueuse/core": "^15.1.0",
+    "chart.js": "^4.6.2",
+    "chartjs-chart-matrix": "^3.1.0",
+    "idb-keyval": "^6.3.0",
+    "maplibre-gl": "^6.19.0",
+    "papaparse": "^5.7.1",
+    "pinia": "^4.1.0",
+    "reka-ui": "^2.11.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46",
+    "vue-chartjs": "^5.3.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "@vue/tsconfig": "^0.9.1",
+    "fflate": "^0.8.3",
+    "playwright": "^1.65.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}

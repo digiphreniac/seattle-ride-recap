@@ -1,0 +1,9 @@
+[
+  { "id": "drop", "caption": "Drop in your ORCA file.", "aside": "No data leaves your device", "poster": 1.6 },
+  { "id": "line", "caption": "Which line do you ride the most?", "poster": 1.2 },
+  { "id": "pass", "caption": "Would a monthly pass pay off?", "poster": 2.2 },
+  { "id": "hours", "caption": "See your rides hour by hour", "poster": 2.6 },
+  { "id": "patterns", "caption": "Observe patterns in your transit use", "poster": 4.2 },
+  { "id": "replay", "caption": "Replay your rides around Seattle", "poster": 7 },
+  { "id": "lines", "caption": "Watch your lines grow", "poster": 5 }
+]

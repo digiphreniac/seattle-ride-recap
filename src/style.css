@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * PLATFORM design tokens. The visual language of transit wayfinding: sign bands, bold type,
+ * colored route bullets, one signal yellow. Square corners, real borders, no soft shadows.
+ * Components use the Tailwind names below (bg-band, text-muted, border-frame, bg-hi, ...).
+ */
+:root {
+  --bg: #ffffff;
+  --soft: #f3f3f1;
+  --fg: #0d0d0d;
+  --muted: #595959;
+  --faint: #8a8a8a;
+  --line: #e2e2e0;
+  --frame: #0d0d0d;
+  --band: #111111;
+  --band-2: #262626;
+  --band-fg: #ffffff;
+  --band-muted: #b5b5b5;
+  --hi: #ffcd1c;
+  --hi-fg: #111111;
+  --good: #1f7a37;
+  --warn: #a14a00;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0c0c0c;
+  --soft: #171717;
+  --fg: #f2f2f2;
+  --muted: #a8a8a8;
+  --faint: #737373;
+  --line: #2a2a2a;
+  --frame: #474747;
+  --band: #000000;
+  --band-2: #1c1c1c;
+  --band-fg: #ffffff;
+  --band-muted: #a8a8a8;
+  --hi: #ffcd1c;
+  --hi-fg: #111111;
+  --good: #57c27a;
+  --warn: #ffb35c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-soft: var(--soft);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-frame: var(--frame);
+  --color-band: var(--band);
+  --color-band-2: var(--band-2);
+  --color-band-fg: var(--band-fg);
+  --color-band-muted: var(--band-muted);
+  --color-hi: var(--hi);
+  --color-hi-fg: var(--hi-fg);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    font-stretch: 100%;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 3px solid var(--hi);
+    outline-offset: 2px;
+  }
+}
+
+/* Type: wide for headlines (signage), condensed for numbers (fits big figures in narrow columns). */
+@utility wide {
+  font-stretch: 115%;
+}
+@utility narrow {
+  font-stretch: 78%;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+/* Small all-caps label, as on sign panels. */
+@utility label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@utility panel {
+  border: 2px solid var(--frame);
+  background: var(--bg);
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-bold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply btn bg-fg text-bg hover:opacity-85;
+}
+@utility btn-hi {
+  @apply btn bg-hi text-hi-fg hover:brightness-95;
+}
+@utility btn-quiet {
+  @apply btn border-2 border-frame bg-bg text-fg hover:bg-soft;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-soft hover:text-fg;
+}
+@utility field {
+  @apply w-full border-2 border-line bg-bg px-3 py-2 text-sm text-fg outline-none focus:border-fg;
+}
+
+/* MapLibre popups and controls, restyled as small sign panels. */
+.maplibregl-popup-content {
+  background: var(--band) !important;
+  color: var(--band-fg);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 14px !important;
+  font-family: var(--font-sans);
+}
+.maplibregl-popup-tip {
+  display: none;
+}
+.maplibregl-popup-close-button {
+  color: var(--band-muted);
+  padding: 2px 8px;
+  font-size: 18px;
+}
+/* Hover name tip: a small sign chip that never takes the pointer. */
+.map-tip {
+  pointer-events: none;
+}
+.map-tip .maplibregl-popup-content {
+  padding: 4px 8px !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Zoom buttons: 40 px targets. */
+html .maplibregl-ctrl-group button {
+  width: 40px;
+  height: 40px;
+}
+.maplibregl-ctrl-group {
+  background: var(--bg) !important;
+  border: 2px solid var(--frame);
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.maplibregl-ctrl-group button + button {
+  border-top: 2px solid var(--frame) !important;
+}
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+/*
+ * Map credits, styled as a small black sign chip in both themes. Selectors are prefixed with
+ * `html` because MapLibre's stylesheet loads after this one and would otherwise win.
+ */
+html .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  font-size: 11px;
+  background: var(--band) !important;
+  color: var(--band-muted) !important;
+  border-radius: 0 !important;
+}
+html .maplibregl-ctrl-attrib a {
+  color: var(--band-fg) !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html .maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 24px;
+}
+html .maplibregl-ctrl-attrib.maplibregl-compact-show {
+  padding: 3px 28px 3px 8px;
+}
+html .maplibregl-ctrl-attrib-button {
+  background-color: var(--band) !important;
+  border-radius: 0 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12 11v6M12 7.5v.5' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-size: 18px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+/* Replace MapLibre's blue focus glow with the app's yellow focus ring (keyboard only). */
+html .maplibregl-ctrl button:focus,
+html .maplibregl-ctrl-attrib-button:focus {
+  box-shadow: none !important;
+}
+html .maplibregl-ctrl button:focus-visible,
+html .maplibregl-ctrl-attrib-button:focus-visible {
+  outline: 3px solid var(--hi);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
