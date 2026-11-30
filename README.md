@@ -73,7 +73,7 @@ The site is a static build in S3 behind CloudFront, deployed by `.github/workflo
 One-time setup:
 
 1. Add a GitHub OIDC deploy role (the same setup as the blog) and save its ARN as the repository secret `IAM_ROLE_ARN`. It needs CloudFormation, S3, CloudFront, ACM and Route53 permissions for this stack.
-2. Save the ID of the `digiphreniac.net` hosted zone as the repository variable `HOSTED_ZONE_ID`. The stack uses it to validate its own certificate and to add the `orca` A/AAAA records.
+2. The ID of the `digiphreniac.net` hosted zone is set in `.github/workflows/deploy.yml` (`HOSTED_ZONE_ID`; an identifier, not a secret). The stack uses it to validate its own certificate and to add the `orca` A/AAAA records.
 3. Push to `main`. The first deploy takes 5 to 15 minutes while the certificate validates and CloudFront provisions.
 
 The stack (`orca-digiphreniac-net`, us-east-1) is separate from the blog's, so deploying one never touches the other.
