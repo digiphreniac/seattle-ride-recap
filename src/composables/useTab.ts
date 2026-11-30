@@ -1,4 +1,5 @@
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { countTab } from '../lib/count'
 
 export type TabId = 'overview' | 'replay' | 'patterns' | 'trips'
 
@@ -16,6 +17,8 @@ const fromHash = (): TabId => {
 
 const tab = ref<TabId>(fromHash())
 window.addEventListener('hashchange', () => (tab.value = fromHash()))
+// The first page view is counted by the script itself; tab switches are counted here.
+watch(tab, (id) => countTab(id))
 
 /** The current tab, kept in the URL hash so back/forward and bookmarks work. */
 export function useTab() {

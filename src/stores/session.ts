@@ -5,6 +5,7 @@ import { cardNumberFromFileName, OrcaCsvError, parseOrcaCsv, type ActivityKind, 
 import { dateFromKey, dateKeyOf, daysInRange, isRide, toRide, type Ride } from '../lib/stats'
 import { loadSavedFiles, loadManualPicks, readListPreference, saveFiles, saveManualPicks, writeListPreference, type SavedFile } from '../lib/storage'
 import { loadTransitIndex, type TransitIndex } from '../lib/transit-data'
+import { countEvent } from '../lib/count'
 
 export type LoadedFile = { name: string; loadedAt: number; rows: number; cardNumber: string | null; isSample: boolean }
 
@@ -114,6 +115,7 @@ export const useSession = defineStore('session', () => {
         events.value = sample.events
         files.value = sample.files
       } else if (sample) switchedFromSample.value = true
+      if (files.value.some((file) => !file.isSample)) countEvent('opened-own-file')
       resetFilters()
     } finally {
       loading.value = false
@@ -127,6 +129,7 @@ export const useSession = defineStore('session', () => {
     try {
       const response = await fetch(`${import.meta.env.BASE_URL}sample-activity.csv`)
       ingest(SAMPLE_NAME, await response.text(), Date.now(), true)
+      countEvent('tried-sample')
       resetFilters()
     } catch {
       error.value = "The sample data couldn't be loaded."
