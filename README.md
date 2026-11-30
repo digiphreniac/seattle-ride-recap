@@ -130,3 +130,7 @@ The system behind the export almost certainly knows which stop and route each ta
 - **Also helpful:** split `Location` into separate `Route` and `Stop` columns, and use the stop names the agencies publish.
 
 Any one of these would let tools like this place every ride exactly, with no upkeep.
+
+## License
+
+[MIT](LICENSE). The libraries the app ships keep their own licenses (listed in `public/credits.txt`), and the transit data stays under the agencies' terms above.

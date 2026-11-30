@@ -17,7 +17,7 @@ const rideCount = computed(() => session.unplaced.reduce((sum, item) => sum + it
 const fixable = computed(() => session.unplaced.length > 0)
 const summary = computed(() => (rideCount.value ? `${plural(rideCount.value, 'ride')} ${rideCount.value === 1 ? "isn't" : "aren't"} on the map` : ''))
 
-const ISSUES_URL = 'https://github.com/digiphreniac/seattle-orca-card-analyzer/issues/new'
+const ISSUES_URL = 'https://github.com/digiphreniac/seattle-ride-recap/issues/new'
 
 /** Opens a pre-filled GitHub issue with only the place names, never ride history. */
 const reportHref = computed(() => {

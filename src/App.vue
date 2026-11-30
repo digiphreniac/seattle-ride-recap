@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { IconBrandGithub } from '@tabler/icons-vue'
 import { defineAsyncComponent, onMounted } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import DropOverlay from './components/DropOverlay.vue'
@@ -56,7 +57,13 @@ onMounted(() => session.init())
             <a href="/credits.txt" class="font-semibold text-fg underline underline-offset-2">Credits and licenses</a>
           </p>
         </div>
-        <p class="shrink-0">Made by <a href="https://digiphreniac.net" class="font-semibold text-fg underline underline-offset-2">digiphreniac</a></p>
+        <div class="shrink-0 space-y-1">
+          <p>Made by <a href="https://digiphreniac.net" class="font-semibold text-fg underline underline-offset-2">digiphreniac</a></p>
+          <p>
+            <a href="https://github.com/digiphreniac/seattle-ride-recap" class="inline-flex items-center gap-1 font-semibold text-fg underline underline-offset-2"><IconBrandGithub class="size-4" aria-hidden="true" />Source code</a>
+            (MIT)
+          </p>
+        </div>
       </div>
     </footer>
     <DropOverlay v-if="session.hasData" />
